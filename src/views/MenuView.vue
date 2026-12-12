@@ -23,7 +23,7 @@
         </button>
       </div>
 
-
+      <p v-if="error" class="error">{{ error }}</p>
       <div class="dishes-grid">
         <FoodCard
           v-for="food in filteredFoods"
@@ -101,6 +101,7 @@ export default {
       selectedCategory: 'Tous',
       categories: ['Tous', 'Pizza', 'Burger', 'Pasta', 'Salade', 'Dessert', 'Drinks'],
       showOrderForm: false,
+      error: ''
     }
   },
   computed: {

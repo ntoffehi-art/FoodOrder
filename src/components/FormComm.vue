@@ -33,7 +33,7 @@ export default {
         items: this.items,
       }
 
-      this.$emit('order-done', commande)
+      this.$emit('order-done', 'commande')
 
       this.name = ''
       this.phone = ''
