@@ -13,7 +13,13 @@ export default {
   getFoods() {
     return apiClient.get('/foods')
   },
+  getOrders() {
+    return apiClient.get('/orders')
+  },
   postOrder(order) {
     return apiClient.post('/orders', order)
+  },
+  deleteOrder(id) {
+    return apiClient.delete(`/orders/${id}`)
   },
 }

@@ -136,6 +136,7 @@
 <script>
 export default {
   name: 'HomeView',
+  inheritAttrs: false,
 }
 </script>
 

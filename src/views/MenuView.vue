@@ -23,8 +23,10 @@
         </button>
       </div>
 
-      <p v-if="error" class="error">{{ error }}</p>
-      <div class="dishes-grid">
+      <p v-if="loading" class="info-msg">Chargement du menu...</p>
+      <p v-else-if="error" class="error">{{ error }}</p>
+      <p v-else-if="filteredFoods.length === 0" class="info-msg">Aucun plat trouvé.</p>
+      <div v-else class="dishes-grid">
         <FoodCard
           v-for="food in filteredFoods"
           :key="food.id"
@@ -56,14 +58,19 @@
           Commander
         </button>
 
-        <FormComm v-if="showOrderForm" :total="cartTotal" :items="cart" @order-done="finishOrder" />
+        <FormComm
+          v-if="showOrderForm"
+          :total="cartTotal"
+          :items="cart"
+          @order-done="finishOrder"
+          @cancel="showOrderForm = false"
+        />
       </div>
-
-      <OrderList v-else-if="lastOrder" :orders="[lastOrder]" />
 
       <div v-else>
         <h2>Mon panier</h2>
-        <p class="empty-msg">Votre panier est vide.</p>
+        <p v-if="lastOrder" class="success-msg">Commande envoyée avec succès !</p>
+        <p v-else class="empty-msg">Votre panier est vide.</p>
       </div>
     </aside>
   </div>
@@ -72,12 +79,12 @@
 <script>
 import FoodCard from '@/components/FoodCard.vue'
 import FormComm from '@/components/FormComm.vue'
-import OrderList from '@/components/OrderList.vue'
 import FoodService from '@/services/service.js'
 
 export default {
   name: 'MenuView',
-  components: { FoodCard, FormComm, OrderList },
+  inheritAttrs: false,
+  components: { FoodCard, FormComm },
   props: {
     cart: {
       type: Array,
@@ -96,6 +103,7 @@ export default {
       selectedCategory: 'Tous',
       categories: ['Tous', 'Pizza', 'Burger', 'Pasta', 'Salade', 'Dessert', 'Drinks'],
       showOrderForm: false,
+      loading: true,
       error: '',
     }
   },
@@ -136,6 +144,9 @@ export default {
       })
       .catch(() => {
         this.error = 'Impossible de charger le menu. Vérifiez que json-server tourne.'
+      })
+      .finally(() => {
+        this.loading = false
       })
   },
   methods: {
@@ -282,5 +293,13 @@ export default {
 }
 .error {
   color: #dc2626;
+}
+.info-msg {
+  color: #6b7280;
+  font-size: 15px;
+}
+.success-msg {
+  color: #109e68;
+  font-weight: 600;
 }
 </style>

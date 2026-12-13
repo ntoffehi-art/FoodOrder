@@ -1,15 +1,22 @@
 <script>
 import OrderList from '../components/OrderList.vue'
+import FormComm from '../components/FormComm.vue'
 
 export default {
   name: 'CartView',
-  components: { OrderList },
+  inheritAttrs: false,
+  components: { OrderList, FormComm },
   props: {
     cart: { type: Array, required: true },
+    orders: { type: Array, default: () => [] },
     lastOrder: { type: Object, default: null },
   },
-  emits: ['change-qty', 'remove-from-cart', 'order-done'],
-
+  emits: ['change-qty', 'remove-from-cart', 'order-done', 'delete-order'],
+  data() {
+    return {
+      showOrderForm: false,
+    }
+  },
   computed: {
     total() {
       let sum = 0
@@ -23,6 +30,10 @@ export default {
     subtotal(item) {
       return item.price * item.qty
     },
+    finishOrder(commande) {
+      this.showOrderForm = false
+      this.$emit('order-done', commande)
+    },
   },
 }
 </script>
@@ -33,10 +44,7 @@ export default {
 
     <p v-if="cart.length === 0 && !lastOrder">Votre panier est vide.</p>
 
-    <div v-if="cart.length === 0 && lastOrder">
-      <p class="message">Commande envoyée avec succès</p>
-      <OrderList :orders="[lastOrder]" />
-    </div>
+    <p v-if="cart.length === 0 && lastOrder" class="message">Commande envoyée avec succès</p>
 
     <div v-if="cart.length > 0" class="panier">
       <div v-for="item in cart" :key="item.id" class="cart-card">
@@ -58,7 +66,25 @@ export default {
       </div>
 
       <h2 class="total">Total : {{ total }} DT</h2>
+
+      <button type="button" class="btn-commander" @click="showOrderForm = !showOrderForm">
+        Commander
+      </button>
+
+      <FormComm
+        v-if="showOrderForm"
+        :total="total"
+        :items="cart"
+        @order-done="finishOrder"
+        @cancel="showOrderForm = false"
+      />
     </div>
+
+    <OrderList
+      v-if="orders.length > 0"
+      :orders="orders"
+      @delete-order="$emit('delete-order', $event)"
+    />
   </div>
 </template>
 
@@ -159,5 +185,21 @@ export default {
 .message {
   color: #109e68;
   font-weight: 600;
+}
+
+.btn-commander {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #109e68;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-commander:hover {
+  background: #0d8255;
 }
 </style>

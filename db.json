@@ -57,6 +57,54 @@
       "image": "/src/assets/images/orange.jpg"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "name": "Nour Toffehi",
+      "phone": "65641849",
+      "address": "48749",
+      "total": 51,
+      "items": [
+        {
+          "id": "4",
+          "name": "Pâtes blanches au poivron rouge",
+          "price": 15,
+          "image": "/src/assets/images/pates_blanches.jpg",
+          "qty": 1
+        },
+        {
+          "id": "3",
+          "name": "Burger laitue & tomate",
+          "price": 16,
+          "image": "/src/assets/images/burger_laitue_tom.jpg",
+          "qty": 1
+        },
+        {
+          "id": "2",
+          "name": "Cheese Burger",
+          "price": 20,
+          "image": "/src/assets/images/Cheeseburger.jpg",
+          "qty": 1
+        }
+      ],
+      "id": "Pn72sO1wKdQ"
+    },
+    {
+      "name": "Nour Toffehi",
+      "phone": "12345678",
+      "address": "456554",
+      "date": "13/12/2026 20:39",
+      "total": 36,
+      "items": [
+        {
+          "id": "1",
+          "name": "Pizza Pepperoni",
+          "price": 18,
+          "image": "/src/assets/images/Pizza_Pipperoni.jpg",
+          "qty": 2
+        }
+      ],
+      "id": "Zu93h_4FFZg"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

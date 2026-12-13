@@ -6,8 +6,16 @@ export default {
     return {
       //lire de panier de localstorage ou []
       cart: JSON.parse(localStorage.getItem('cart')) || [],
+      orders: [],
       lastOrder: null,
     }
+  },
+  created() {
+    FoodService.getOrders()
+      .then((response) => {
+        this.orders = response.data
+      })
+      .catch(() => {})
   },
   computed: {
     cartCount() {
@@ -47,7 +55,7 @@ export default {
       for (let i = 0; i < this.cart.length; i++) {
         if (this.cart[i].id === id) {
           this.cart[i].qty += delta
-          if (this.cart[i].qty == 0) {
+          if (this.cart[i].qty <= 0) {
             this.cart.splice(i, 1)
           }
           this.saveCart()
@@ -66,13 +74,24 @@ export default {
     },
     saveOrder(commande) {
       FoodService.postOrder(commande)
-        .then(() => {
-          this.lastOrder = commande
+        .then((response) => {
+          const savedOrder = response.data || commande
+          this.orders.push(savedOrder)
+          this.lastOrder = savedOrder
           this.cart = []
           this.saveCart()
         })
         .catch(() => {
           alert("Erreur : la commande n'a pas été enregistrée. Vérifiez que json-server tourne.")
+        })
+    },
+    deleteOrder(id) {
+      FoodService.deleteOrder(id)
+        .then(() => {
+          this.orders = this.orders.filter((order) => order.id !== id)
+        })
+        .catch(() => {
+          alert('Erreur : impossible de supprimer la commande.')
         })
     },
   },
@@ -98,11 +117,13 @@ export default {
 
     <RouterView
       :cart="cart"
+      :orders="orders"
       :last-order="lastOrder"
       @add-to-cart="addToCart"
       @change-qty="changeQty"
       @remove-from-cart="removeFromCart"
       @order-done="saveOrder"
+      @delete-order="deleteOrder"
     />
   </div>
 </template>
