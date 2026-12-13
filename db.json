@@ -1,12 +1,102 @@
 {
   "foods": [
-    { "id": 1, "name": "Pizza Pepperoni", "category": "Pizza", "price": 18, "image": "/src/assets/images/Pizza_Pipperoni.jpg" },
-    { "id": 2, "name": "Cheese Burger", "category": "Burger", "price": 20, "image": "/src/assets/images/Cheeseburger.jpg" },
-    { "id": 3, "name": "Burger laitue & tomate", "category": "Burger", "price": 16, "image": "/src/assets/images/burger_laitue_tom.jpg" },
-    { "id": 4, "name": "Pâtes blanches au poivron rouge", "category": "Pasta", "price": 15, "image": "/src/assets/images/pates_blanches.jpg" },
-    { "id": 5, "name": "Salade de fruits", "category": "Salade", "price": 17, "image": "/src/assets/images/salade_fruits.jpg" },
-    { "id": 6, "name": "Pizza Margherita", "category": "Pizza", "price": 15, "image": "/src/assets/images/Pizza_Margherita.jpg" },
-    { "id": 7, "name": "Brownie", "category": "Dessert", "price": 15, "image": "/src/assets/images/Brownie_chocolat.jpg" },
-    { "id": 8, "name": "Jus d'orange", "category": "Drinks", "price": 15, "image": "/src/assets/images/orange.jpg" }
-  ]
+    {
+      "id": "1",
+      "name": "Pizza Pepperoni",
+      "category": "Pizza",
+      "price": 18,
+      "image": "/src/assets/images/Pizza_Pipperoni.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Cheese Burger",
+      "category": "Burger",
+      "price": 20,
+      "image": "/src/assets/images/Cheeseburger.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Burger laitue & tomate",
+      "category": "Burger",
+      "price": 16,
+      "image": "/src/assets/images/burger_laitue_tom.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Pâtes blanches au poivron rouge",
+      "category": "Pasta",
+      "price": 15,
+      "image": "/src/assets/images/pates_blanches.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Salade de fruits",
+      "category": "Salade",
+      "price": 17,
+      "image": "/src/assets/images/salade_fruits.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Pizza Margherita",
+      "category": "Pizza",
+      "price": 15,
+      "image": "/src/assets/images/Pizza_Margherita.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Brownie",
+      "category": "Dessert",
+      "price": 15,
+      "image": "/src/assets/images/Brownie_chocolat.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Jus d'orange",
+      "category": "Drinks",
+      "price": 15,
+      "image": "/src/assets/images/orange.jpg"
+    }
+  ],
+  "orders": [
+    {
+      "name": "Nour Toffehi",
+      "phone": "65641849",
+      "address": "48749",
+      "total": 52,
+      "items": [
+        {
+          "id": "3",
+          "name": "Burger laitue & tomate",
+          "price": 16,
+          "image": "/src/assets/images/burger_laitue_tom.jpg",
+          "qty": 1
+        },
+        {
+          "id": "1",
+          "name": "Pizza Pepperoni",
+          "price": 18,
+          "image": "/src/assets/images/Pizza_Pipperoni.jpg",
+          "qty": 2
+        }
+      ],
+      "id": "-BJoDxLvaFk"
+    },
+    {
+      "name": "nawres toffehi",
+      "phone": "457888",
+      "address": "fzfezf",
+      "total": 36,
+      "items": [
+        {
+          "id": "1",
+          "name": "Pizza Pepperoni",
+          "price": 18,
+          "image": "/src/assets/images/Pizza_Pipperoni.jpg",
+          "qty": 2
+        }
+      ],
+      "id": "dKgjI-Qxb0c"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

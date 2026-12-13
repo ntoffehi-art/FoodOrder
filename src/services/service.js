@@ -12,5 +12,8 @@ const apiClient = axios.create({
 export default {
   getFoods() {
     return apiClient.get('/foods')
+  },
+  postOrder(order){
+    return apiClient.post('/orders',order)
   }
 }

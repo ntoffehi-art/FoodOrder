@@ -1,4 +1,5 @@
 <script>
+import FoodService from '@/services/service.js'
 export default {
   name: 'App',
   data() {
@@ -60,9 +61,15 @@ export default {
       }
     },
     saveOrder(commande) {
+      FoodService.postOrder(commande)
+    .then(() => {
       this.lastOrder = commande
       this.cart = []
       this.saveCart()
+    })
+    .catch(() => {
+      alert("Erreur : la commande n'a pas été enregistrée. Vérifiez que json-server tourne.")
+    })
     }
   }
 }
