@@ -5,15 +5,15 @@ const apiClient = axios.create({
   withCredentials: false,
   headers: {
     Accept: 'application/json',
-    'Content-Type': 'application/json'
-  }
+    'Content-Type': 'application/json',
+  },
 })
 
 export default {
   getFoods() {
     return apiClient.get('/foods')
   },
-  postOrder(order){
-    return apiClient.post('/orders',order)
-  }
+  postOrder(order) {
+    return apiClient.post('/orders', order)
+  },
 }

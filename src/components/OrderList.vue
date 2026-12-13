@@ -4,9 +4,9 @@ export default {
   props: {
     orders: {
       type: Array,
-      required: true
-    }
-  }
+      required: true,
+    },
+  },
 }
 </script>
 
@@ -16,13 +16,11 @@ export default {
     <p v-if="orders.length === 0">Aucune commande.</p>
 
     <div v-else>
-      <div v-for="(order, index) in orders" :key="index" class="order-card">       
+      <div v-for="(order, index) in orders" :key="index" class="order-card">
         <p class="order-name">{{ order.name }}</p>
 
         <ul>
-          <li v-for="item in order.items || []" :key="item.id">
-            {{ item.name }} x{{ item.qty }}
-          </li>
+          <li v-for="item in order.items || []" :key="item.id">{{ item.name }} x{{ item.qty }}</li>
         </ul>
 
         <p class="order-total">Total : {{ order.total }} DT</p>

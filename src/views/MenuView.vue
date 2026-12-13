@@ -16,8 +16,8 @@
           :key="cat"
           type="button"
           class="cat-btn"
-          :class="{ active: selectedCategory === cat }" 
-          @click="selectedCategory=cat"
+          :class="{ active: selectedCategory === cat }"
+          @click="selectedCategory = cat"
         >
           {{ cat }}
         </button>
@@ -56,12 +56,7 @@
           Commander
         </button>
 
-        <FormComm
-          v-if="showOrderForm"
-          :total="cartTotal"
-          :items="cart"
-          @order-done="finishOrder"
-        />
+        <FormComm v-if="showOrderForm" :total="cartTotal" :items="cart" @order-done="finishOrder" />
       </div>
 
       <OrderList v-else-if="lastOrder" :orders="[lastOrder]" />
@@ -84,14 +79,14 @@ export default {
   name: 'MenuView',
   components: { FoodCard, FormComm, OrderList },
   props: {
-    cart: { 
-      type: Array, 
-      required: true 
+    cart: {
+      type: Array,
+      required: true,
     },
-    lastOrder: { 
-      type: Object, 
-      default: null 
-    }
+    lastOrder: {
+      type: Object,
+      default: null,
+    },
   },
   emits: ['add-to-cart', 'change-qty', 'order-done'],
   data() {
@@ -101,7 +96,7 @@ export default {
       selectedCategory: 'Tous',
       categories: ['Tous', 'Pizza', 'Burger', 'Pasta', 'Salade', 'Dessert', 'Drinks'],
       showOrderForm: false,
-      error: ''
+      error: '',
     }
   },
   computed: {
@@ -132,7 +127,7 @@ export default {
         total += this.cart[i].price * this.cart[i].qty
       }
       return total
-    }
+    },
   },
   created() {
     FoodService.getFoods()
@@ -147,8 +142,8 @@ export default {
     finishOrder(commande) {
       this.showOrderForm = false
       this.$emit('order-done', commande)
-    }
-  }
+    },
+  },
 }
 </script>
 

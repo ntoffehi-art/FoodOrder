@@ -13,10 +13,10 @@ export default {
   props: {
     food: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
-  emits: ['add-to-cart']
+  emits: ['add-to-cart'],
 }
 </script>
 

@@ -6,7 +6,7 @@ export default {
     return {
       //lire de panier de localstorage ou []
       cart: JSON.parse(localStorage.getItem('cart')) || [],
-      lastOrder: null
+      lastOrder: null,
     }
   },
   computed: {
@@ -16,12 +16,12 @@ export default {
         total += this.cart[i].qty
       }
       return total
-    }
+    },
   },
 
   methods: {
     //save le panier dans localStorage
-    saveCart(){
+    saveCart() {
       localStorage.setItem('cart', JSON.stringify(this.cart))
     },
     addToCart(food) {
@@ -34,7 +34,11 @@ export default {
         }
       }
       this.cart.push({
-        id: food.id,name: food.name,price: food.price,image: food.image,qty: 1
+        id: food.id,
+        name: food.name,
+        price: food.price,
+        image: food.image,
+        qty: 1,
       })
       this.saveCart()
     },
@@ -43,7 +47,7 @@ export default {
       for (let i = 0; i < this.cart.length; i++) {
         if (this.cart[i].id === id) {
           this.cart[i].qty += delta
-          if (this.cart[i].qty== 0) {
+          if (this.cart[i].qty == 0) {
             this.cart.splice(i, 1)
           }
           this.saveCart()
@@ -62,16 +66,16 @@ export default {
     },
     saveOrder(commande) {
       FoodService.postOrder(commande)
-    .then(() => {
-      this.lastOrder = commande
-      this.cart = []
-      this.saveCart()
-    })
-    .catch(() => {
-      alert("Erreur : la commande n'a pas été enregistrée. Vérifiez que json-server tourne.")
-    })
-    }
-  }
+        .then(() => {
+          this.lastOrder = commande
+          this.cart = []
+          this.saveCart()
+        })
+        .catch(() => {
+          alert("Erreur : la commande n'a pas été enregistrée. Vérifiez que json-server tourne.")
+        })
+    },
+  },
 }
 </script>
 
@@ -107,7 +111,10 @@ export default {
 body {
   margin: 0;
   background: #f5f7f6;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   color: #111827;
 }
 

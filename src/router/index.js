@@ -9,19 +9,19 @@ const router = createRouter({
     {
       path: '/',
       name: 'HomeView',
-      component: HomeView
+      component: HomeView,
     },
     {
       path: '/menu',
       name: 'MenuView',
-      component: MenuView
+      component: MenuView,
     },
     {
       path: '/cart',
       name: 'CartView',
-      component: CartView
-    }
-  ]
+      component: CartView,
+    },
+  ],
 })
 
 export default router

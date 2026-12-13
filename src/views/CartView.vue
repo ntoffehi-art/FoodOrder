@@ -6,10 +6,10 @@ export default {
   components: { OrderList },
   props: {
     cart: { type: Array, required: true },
-    lastOrder: { type: Object, default: null }
+    lastOrder: { type: Object, default: null },
   },
   emits: ['change-qty', 'remove-from-cart', 'order-done'],
-  
+
   computed: {
     total() {
       let sum = 0
@@ -17,14 +17,13 @@ export default {
         sum += this.cart[i].price * this.cart[i].qty
       }
       return sum
-    }
+    },
   },
   methods: {
     subtotal(item) {
       return item.price * item.qty
     },
-    
-  }
+  },
 }
 </script>
 
@@ -55,9 +54,7 @@ export default {
           </div>
         </div>
 
-        <button class="btn-delete" @click="$emit('remove-from-cart', item.id)">
-          Supprimer
-        </button>
+        <button class="btn-delete" @click="$emit('remove-from-cart', item.id)">Supprimer</button>
       </div>
 
       <h2 class="total">Total : {{ total }} DT</h2>
